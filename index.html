@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وش يسوى | روابط المنتجات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Archivo+Black&display=swap">
+<style>
+:root{color-scheme:light dark;--y:#FFD21F;--k:#0E0E10;--g:#12B76A;--r:#E5383B;--bg:light-dark(#F6F3EA,#0E0E10);--card:light-dark(#FFFFFF,#1A1A1D);--ink:light-dark(#0E0E10,#F6F3EA);--mute:light-dark(#55544F,#B5B2A9);--line:light-dark(#E2DED2,#2C2C30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.d{font-family:Lalezar,'IBM Plex Sans Arabic',sans-serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--y);color:var(--k);padding:36px 0 30px}
+.tag{position:relative;display:inline-flex;flex-direction:column;align-items:center;background:var(--k);color:var(--y);padding:8px 26px 8px 46px;clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 50%)}
+.tag::before{content:"";position:absolute;left:14px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--y)}
+.tag b{font:400 38px/1.15 Lalezar,sans-serif}.tag i{font:normal 9px 'Archivo Black',sans-serif;letter-spacing:4px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hd p{margin:14px 0 0;font-weight:700;font-size:18px}
+.handle{font:13px 'Archivo Black',sans-serif;letter-spacing:2px;direction:ltr}
+</style>
+<header><div class="wrap">
+<div class="hd"><span class="tag"><b>وش يسوى؟</b><i>WESH YESWA</i></span><span class="handle">@WESHYESWA</span></div>
+<p>قبل تشتري.. اعرف وش يسوى. كل منتج شفته بالفيديو تلقاه هنا، والأحدث أول شي.</p>
+</div></header>
+
+<style>
+.new{margin-top:-14px}
+.lbl{display:inline-block;background:var(--k);color:var(--y);font-weight:700;font-size:14px;padding:4px 14px;border-radius:999px;margin:0 0 10px}
+:root[data-theme=dark] .lbl{background:var(--y);color:var(--k)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lbl{background:var(--y);color:var(--k)}}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.pic{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:var(--k)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic svg{width:34%;height:auto;opacity:.9}
+.st{position:absolute;bottom:12px;left:12px;transform:rotate(-6deg);border-radius:12px;padding:4px}
+.st span{display:block;border:2.5px solid currentColor;border-radius:8px;padding:2px 14px;font:400 24px/1.3 Lalezar,sans-serif;white-space:nowrap}
+.body{padding:18px 20px 20px;display:grid;gap:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{background:var(--y);color:var(--k);font-weight:700;border-radius:10px;padding:2px 12px}
+.why{margin:0;color:var(--mute)}
+.buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:var(--k);color:var(--y);text-decoration:none;font-weight:700;font-size:18px}
+:root[data-theme=dark] .buy{background:var(--y);color:var(--k)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .buy{background:var(--y);color:var(--k)}}
+.buy:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.alt{font-size:15px;color:var(--mute)}.alt a{font-weight:700;color:var(--ink)}
+.sample{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="wrap new">
+<div class="lbl">أحدث منتج</div>
+<div id="latest"></div>
+</section>
+
+<style>
+.all{margin-top:34px}
+.all h2{font-size:30px;margin-bottom:12px}
+.tools{display:grid;gap:10px;margin-bottom:16px}
+input{font:inherit;font-size:16px;width:100%;min-height:48px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--y)}
+.list{display:grid;gap:12px}
+.mini{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;text-decoration:none}
+.mini .pic{aspect-ratio:1;border-radius:12px;overflow:hidden}
+.mini .pic svg{width:46%}
+.mini b{display:block;font-size:17px;line-height:1.35}
+.mini small{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--mute)}
+.dot{font:400 16px/1.4 Lalezar,sans-serif;padding:0 10px;border-radius:8px}
+.empty{text-align:center;color:var(--mute);padding:24px}
+</style>
+<section class="wrap all">
+<h2>كل المنتجات</h2>
+<div class="tools">
+<label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ابحث عن منتج</label>
+<input id="q" type="search" placeholder="ابحث باسم المنتج…">
+<div class="chips" id="chips" role="group" aria-label="فلتر حسب الحكم"></div>
+</div>
+<div class="list" id="list"></div>
+</section>
+
+<style>
+footer{margin-top:44px;background:var(--k);color:#F6F3EA;padding:28px 0 36px}
+footer p{margin:0 0 8px;font-size:14px;color:#D6D3CA}
+footer b{color:var(--y)}
+</style>
+<footer><div class="wrap">
+<p><b>إفصاح:</b> بعض الروابط في هذه الصفحة روابط تسويق بالعمولة، يعني نحصل على نسبة بسيطة إذا اشتريت منها، بدون أي زيادة عليك في السعر. والحكم على المنتج رأينا بصراحة.</p>
+<p dir="ltr" style="text-align:right;font-family:'Archivo Black',sans-serif;letter-spacing:2px">@WESHYESWA</p>
+</div></footer>
+
+<script>
+{
+// ← المنتجات هنا: الأحدث أول عنصر. verdict: 1 يسوى ونص، 2 يسوى، 3 على حسب، 4 ما يسوى
+const products=[
+];
+const V={1:['يسوى ونص','#FFD21F','#0E0E10'],2:['يسوى','#12B76A','#0E0E10'],3:['على حسب','#D9D5C9','#0E0E10'],4:['ما يسوى','#E5383B','#FFFFFF']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon='<svg viewBox="0 0 24 24" fill="none" stroke="#FFD21F" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
+const pic=p=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:icon;
+const stamp=v=>`<div class="st" style="background:${V[v][1]};color:${V[v][2]}"><span>${V[v][0]}</span></div>`;
+const href=p=>p.verdict==4&&p.alt?p.alt.url:p.url;
+function big(p){
+ const alt=p.verdict==4&&p.alt;
+ return `<article class="card"><div class="pic">${pic(p)}${stamp(p.verdict)}</div><div class="body">
+ <div class="row"><h1 style="font-size:30px">${esc(p.name)}</h1><span class="price">${esc(p.price)} ريال</span></div>
+ <p class="why">${esc(p.why)}</p>
+ ${alt?`<p class="alt">ما ننصح فيه. البديل اللي يسوى: <b>${esc(p.alt.name)}</b></p>`:''}
+ <a class="buy" href="${esc(href(p))}" target="_blank" rel="noopener sponsored">${alt?'شوف البديل':'اشتره من '+esc(p.store)}</a>
+ </div></article>`;
+}
+function mini(p){
+ return `<a class="mini" href="${esc(href(p))}" target="_blank" rel="noopener sponsored"><div class="pic">${pic(p)}</div><div><b>${esc(p.name)}</b>
+ <small><span class="dot" style="background:${V[p.verdict][1]};color:${V[p.verdict][2]}">${V[p.verdict][0]}</span><span>${esc(p.price)} ريال · ${esc(p.store)}</span></small></div></a>`;
+}
+document.getElementById('latest').innerHTML=products.length?big(products[0]):'<div class="card"><p class="empty">أول منتج نازل قريب.</p></div>';
+let f=0;
+const chips=document.getElementById('chips'),list=document.getElementById('list'),q=document.getElementById('q');
+const opts=[[0,'الكل'],[1,'يسوى ونص'],[2,'يسوى'],[3,'على حسب'],[4,'ما يسوى']];
+chips.innerHTML=opts.map(([v,t])=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v==0}">${t}</button>`).join('');
+function draw(){
+ const s=q.value.trim();
+ const r=products.slice(1).filter(p=>(!f||p.verdict==f)&&(!s||p.name.includes(s)));
+ list.innerHTML=r.length?r.map(mini).join(''):'<p class="empty">ما فيه منتجات بهذا البحث.</p>';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=+b.dataset.v;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw();});
+q.addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>
